@@ -1,0 +1,3 @@
+const fs=require('node:fs'),path=require('node:path');const {validate,atomic}=require('./core.cjs');
+function backupBeforeUpgrade(dir,version){const file=path.join(dir,'library.json'),marker=path.join(dir,'upgrades','version-'+version+'.json');if(!fs.existsSync(file)||fs.existsSync(marker))return null;const content=fs.readFileSync(file,'utf8'),s=validate(JSON.parse(content));const backup=path.join(dir,'backups','before-'+version+'-'+Date.now()+'.json');atomic(backup,content);atomic(marker,JSON.stringify({version,backup,projects:s.projects.length,created:new Date().toISOString()},null,2));return backup;}
+module.exports={backupBeforeUpgrade};

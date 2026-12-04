@@ -1,0 +1,18 @@
+{
+  "name": "research-workspace",
+  "productName": "Research Workspace",
+  "version": "0.6.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "package": "node scripts/package.cjs",
+    "pretest": "node -e \"require('fs').mkdirSync('artifacts',{recursive:true})\""
+  },
+  "devDependencies": {
+    "electron": "^45.1.0"
+  },
+  "license": "MIT",
+  "description": "Local-first project planning, Markdown notes and an optional AI assistant for Windows"
+}

@@ -1,0 +1,140 @@
+/* Keep scroll geometry fixed before and after content overflows. */
+:root {--project-rail-width:232px}
+[hidden]{display:none!important}
+:is(#view,body[data-page=workspace] #view,#editor,#project-switcher,.file-scroll,#project-notes,.task-progress-scroll,.task-steps-list,.overview-scroll,#ai-messages,.day-panel,.lane,dialog,textarea,.month-layout,.agenda){scrollbar-width:thin;scrollbar-gutter:stable;scrollbar-color:color-mix(in srgb,var(--soft) 46%,transparent) transparent;overflow-anchor:none}
+body[data-page=workspace] #view{overflow:auto}
+body.projects-open #top nav{display:none}
+.primary-nav{display:grid;gap:3px;margin-bottom:16px}
+.primary-nav button{text-align:left;font-weight:600}
+.primary-nav .selected,.rail-tabs .active,.cell.active{background:var(--tint);color:var(--text)}
+#projects-drawer{padding:12px 9px;background:var(--nav)}
+#projects-drawer .drawer-heading{margin:0 6px 5px}
+#projects-drawer .drawer-heading h2{font-size:14px;color:var(--soft)}
+#projects-drawer #project-switcher button{padding:8px 7px;font-size:15px;overflow-wrap:anywhere;margin:1px 0}
+.branch .here,.plan,.lane.now h3{color:var(--accent)}
+.branch .children{margin-left:15px;padding-left:6px;border-left:1px solid var(--tint)}
+.branch .children button{color:var(--soft)}
+.branch .children button.active{color:var(--text)}
+body .workspace-grid,body.projects-open .workspace-grid{grid-template-columns:minmax(0,1fr) clamp(218px,24%,320px)}
+.workspace .editor{padding:12px 15px}
+.project-tools,.rail-tabs,.today-flags,.cal-tags{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.project-tools button{font-size:14px;padding:5px 9px}
+#sticky{background:color-mix(in srgb,var(--amber) 14%,var(--main));border-radius:10px;padding:6px 12px;margin:10px 0 14px}
+#sticky summary{color:var(--amber);font-size:14px;font-weight:600}
+#sticky textarea{width:100%;background:transparent;min-height:42px;padding:4px;resize:vertical}
+.files-wrap{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-top:10px}
+/* Intrinsic file-name widths must never resize the shared tab and toolbar track. */
+.files-wrap :is(.rail-tabs,.files,#project-notes,.file-scroll,#file-query,.file,.file-info,.note-tile){min-width:0}
+.files-wrap .file-scroll{overflow-wrap:anywhere}
+.files-wrap .file .file-label{display:flex;align-items:baseline}
+.file-label .file-stem{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-label .file-ext{flex:none}
+.files-wrap .tree-nest .tree-nest .tree-nest .tree-content{margin-left:2px;padding-left:3px}
+.files-wrap .tree-nest .tree-nest .tree-nest .tree-nest .tree-content{margin-left:0;padding-left:0;border:0}
+.files-wrap .rail-tabs button{min-width:0;text-align:center}
+.files-wrap .open-project-folders{text-align:center}
+.files-wrap .note-tile{white-space:normal;overflow-wrap:anywhere}
+.rail-tabs{margin:0 10px;background:var(--main);padding:3px;border-radius:9px;flex-wrap:nowrap}
+.rail-tabs button{flex:1;padding:7px 1px;font-size:15px}
+#project-notes{overflow:auto;padding:12px;min-height:0}
+#project-notes h3{margin:24px 0 6px}
+.note-tile{display:block;text-align:left;width:100%;background:var(--sheet);padding:15px 12px;margin:9px 0;overflow-wrap:anywhere}
+.note-tile:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.task-kicker{display:none}
+.task-titlebar{margin-bottom:10px}
+.task-titlebar h2{font-size:calc(var(--font) + 4px)}
+.task-panels{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto minmax(200px,1fr) auto;min-height:clamp(430px,55vh,820px)}
+.task-panel{border:none}
+.task-now{grid-column:1;grid-row:1}
+.task-steps{grid-column:1;grid-row:2}
+.task-steps-list{max-height:38vh}
+.task-progress.task-lower{grid-column:2;grid-row:1/3;block-size:auto;min-height:0;position:relative;grid-template-rows:auto minmax(0,1fr)}
+.task-progress-scroll{contain:size;min-height:0;overflow:auto}
+.legacy-note{grid-column:1/-1}
+.legacy-note summary{color:var(--soft);font-size:14px;padding:6px}
+.task-progress .log{border:0;padding:11px 4px}
+.task-progress .log small{color:var(--accent)}
+.task-next,.overview-panel:nth-child(2){background:color-mix(in srgb,var(--tint) 38%,var(--plan))}
+.task-steps,.overview-panel:nth-child(3){background:color-mix(in srgb,var(--green) 5%,var(--plan))}
+.today-box,.lane,.day-panel,.month-grid{background:var(--plan);border-radius:12px;padding:15px;min-width:0}
+.today-box{margin-bottom:15px}
+.today-box h2,.date-head h2{font-size:calc(var(--font) + 2px)}
+.today-box .heading,.date-head{flex-wrap:wrap}
+.agenda,.month-layout{display:grid;gap:12px;min-height:0;overflow:auto;align-items:stretch}
+body:is([data-page=schedule],[data-page=calendar]) #view{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
+.agenda{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lane{overflow:auto;padding:12px}
+.lane.now{background:color-mix(in srgb,var(--tint) 54%,var(--plan))}
+.lane .heading{margin-bottom:4px}
+.add-entry{width:100%;margin:14px 0 5px;color:var(--accent);background:var(--main)}
+.agenda-item{display:flex;align-items:baseline;gap:5px;padding:10px;margin:8px 0;background:var(--sheet);border-radius:9px;overflow-wrap:anywhere;cursor:grab}
+.agenda-item div{flex:1;min-width:0}
+.agenda-item button{text-align:left;padding:3px;overflow-wrap:anywhere;white-space:normal}
+.agenda-item small{display:block;font-size:13px;color:var(--soft)}
+.agenda-item.finished div button{text-decoration:line-through;color:var(--soft)}
+.lane .agenda-item{flex-wrap:wrap}
+.lane .agenda-item div{flex-basis:65%}
+.lane .agenda-item>.small{margin-left:auto}
+.marker{display:block;text-align:left;width:100%;padding:8px 5px;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.today-flags button{width:auto;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.due{color:var(--red)}.review{color:var(--amber)}.memo{color:var(--green)}
+.month-layout{grid-template-columns:minmax(0,1fr) clamp(230px,28%,340px)}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;grid-auto-rows:minmax(86px,1fr);gap:5px;padding:10px}
+.month-grid>small{text-align:center}
+.cell{display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:3px;background:var(--sheet);padding:6px;white-space:normal;min-width:0;overflow:auto;scrollbar-width:thin}
+.cell.active{box-shadow:inset 0 0 0 1px var(--accent)}
+.cell.outside{opacity:.62}
+.cal-tags{font-size:13px;line-height:1.4}
+.day-panel{background:var(--files);overflow:auto}
+.day-panel .field{margin-top:18px}
+#calendar-memo{background:var(--main);resize:vertical}
+#modal-body .nav-group button{display:block;text-align:left;width:100%}
+#modal-body .nav-group summary{padding:10px}
+#top,#app-status{min-width:0}
+#content-shell,#projects-drawer,.workspace-grid,.editor,.files-wrap,#view{overflow-anchor:none}
+body #content-shell{transition:none}
+body #projects-drawer{transition:opacity 130ms ease}
+body .editor :is(textarea,input):focus{transform:none}
+@media(max-width:1200px){:root{--project-rail-width:205px}.lane{padding:9px}.agenda{gap:7px}.month-grid{gap:3px}.cal-tags{font-size:12px}}
+@media(max-width:1000px){:root{--project-rail-width:184px}.agenda{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(320px,auto)}.month-layout{grid-template-columns:minmax(0,1fr) 200px}.month-grid{padding:4px}.cell{padding:3px}.cal-tags{gap:1px}.primary-nav button{padding:6px}}
+@container task-editor (max-width:520px){.task-panels{display:flex;flex-direction:column}.task-progress.task-lower{height:380px}.task-steps{min-height:150px}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] :is(.branch .children,.rail-tabs+.files,#project-notes,.task-draft,.day-panel,.lane,.today-box){animation:daily-reveal 150ms ease-out}
+}
+@keyframes daily-reveal{from{opacity:.92}to{opacity:1}}
+
+
+/* The main scroll area always reserves the same gutter, including the project page. */
+body #view,body[data-page=workspace] #view{scrollbar-gutter:stable;scrollbar-width:thin}
+#projects-drawer .primary-nav,#projects-drawer .drawer-heading,#projects-drawer #project-switcher{min-width:0}
+#projects-drawer .primary-nav{flex:none}
+#projects-drawer{overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin}
+#projects-drawer #project-switcher{min-height:120px}
+#projects-drawer #project-switcher button{white-space:normal}
+body[data-page=workspace] #ai-drawer{right:var(--shell-gap);top:var(--header-height)}
+#modal-body .index-links .directory-title{display:none}
+#modal-body .index-links .nav-group>div{display:grid}
+#modal-body .index-links button{display:block;text-align:left;width:100%}
+#sticky textarea{line-height:1.45}
+.task-titlebar .task-meta{min-height:28px}
+.task-progress .task-progress-scroll,.file-scroll,.editor,#project-notes,.lane,.day-panel{scrollbar-gutter:stable}
+@media(prefers-reduced-motion:no-preference){
+ html[data-motion=on] #projects-drawer.is-open{animation:rail-show 160ms cubic-bezier(.2,0,0,1)}
+ html[data-motion=on] #view>:is(.workspace,.page,.month-layout,.agenda){animation:page-show 140ms ease-out}
+}
+@keyframes rail-show{from{clip-path:inset(0 100% 0 0);opacity:.7}to{clip-path:inset(0);opacity:1}}
+@keyframes page-show{from{opacity:.95}to{opacity:1}}
+
+/* A single scrolling parent for compact navigation and four-day schedules. */
+#projects-drawer{overflow:hidden;scrollbar-gutter:auto}
+#projects-drawer #project-switcher{scrollbar-gutter:stable;overflow-y:auto}
+#projects-drawer #project-switcher .branch>button{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1000px){
+ .agenda .lane{overflow:visible;scrollbar-gutter:auto}
+ .agenda{grid-auto-rows:minmax(240px,max-content)}
+ #sticky textarea{height:2.2em;min-height:2.2em}
+ #projects-drawer #project-switcher button{font-size:14px;padding:7px 3px}
+ .project-tools button{padding:4px}
+ .workspace .editor{padding:9px}
+}
+@container task-editor (max-width:520px){.overview-panels{grid-template-columns:minmax(0,1fr)}}
